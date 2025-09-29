@@ -1,0 +1,39 @@
+{
+  "name": "iot-dashboard",
+  "version": "1.0.0",
+  "description": "IoT Real-Time Dashboard with Arabic RTL support",
+  "scripts": {
+    "setup": "./setup.sh",
+    "setup:windows": "powershell -ExecutionPolicy Bypass -File setup.ps1",
+    "backend:restore": "dotnet restore",
+    "backend:build": "dotnet build",
+    "backend:run": "dotnet run --project src/IoTDashboard.API",
+    "backend:test": "dotnet test",
+    "frontend:install": "cd frontend && npm install",
+    "frontend:build": "cd frontend && npm run build",
+    "frontend:serve": "cd frontend && ng serve",
+    "frontend:test": "cd frontend && ng test",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "start": "concurrently \"npm run backend:run\" \"npm run frontend:serve\"",
+    "build": "npm run backend:build && npm run frontend:build",
+    "test": "npm run backend:test && npm run frontend:test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "iot",
+    "dashboard",
+    "angular",
+    "aspnet-core",
+    "signalr",
+    "arabic",
+    "rtl",
+    "real-time"
+  ],
+  "author": "IoT Dashboard Team",
+  "license": "MIT"
+}
